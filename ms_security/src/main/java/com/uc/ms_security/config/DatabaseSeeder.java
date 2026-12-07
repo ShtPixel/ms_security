@@ -134,6 +134,7 @@ public class DatabaseSeeder {
         new PermissionSeed("GET", "/api/escenarios/{id}/subescenarios", "Escenario"),
         new PermissionSeed("GET", "/api/escenarios/{id}/localidades", "Escenario"),
         new PermissionSeed("GET", "/api/escenarios/{id}/partidos", "Escenario"),
+        new PermissionSeed("GET", "/api/escenarios/{id}/torneos", "Escenario"),
 
         // ==================== LOCALIDADES ====================
         new PermissionSeed("POST", "/api/localidades", "Localidad"),
