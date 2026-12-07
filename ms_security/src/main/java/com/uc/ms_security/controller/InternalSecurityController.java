@@ -11,6 +11,8 @@ import org.springframework.web.bind.annotation.RequestBody;
 import org.springframework.web.bind.annotation.RequestMapping;
 import org.springframework.web.bind.annotation.RestController;
 
+import java.util.Locale;
+
 @RestController
 @RequestMapping("/api/internal/security")
 public class InternalSecurityController {
@@ -27,15 +29,16 @@ public class InternalSecurityController {
             @Valid @RequestBody PermissionValidationRequestDTO request
     ) {
         String subject = jwt.getSubject();
-        if (subject == null) {
-            return new PermissionValidationResponseDTO(false);
+        String email = jwt.getClaimAsString("email");
+        if (subject == null || email == null || email.isBlank()) {
+            return new PermissionValidationResponseDTO(false, null);
         }
 
         Long userId;
         try {
             userId = Long.valueOf(subject);
         } catch (NumberFormatException exception) {
-            return new PermissionValidationResponseDTO(false);
+            return new PermissionValidationResponseDTO(false, null);
         }
 
         boolean allowed = permissionService.hasPermission(
@@ -43,6 +46,9 @@ public class InternalSecurityController {
                 request.method(),
                 request.url()
         );
-        return new PermissionValidationResponseDTO(allowed);
+        return new PermissionValidationResponseDTO(
+                allowed,
+                email.trim().toLowerCase(Locale.ROOT)
+        );
     }
 }

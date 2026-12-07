@@ -255,6 +255,8 @@ public class DatabaseSeeder {
         // ==================== APUESTAS ====================
         new PermissionSeed("POST", "/api/apuestas", "Apuesta"),
         new PermissionSeed("GET", "/api/apuestas", "Apuesta"),
+        new PermissionSeed("GET", "/api/apuestas/disponibles", "Apuesta"),
+        new PermissionSeed("GET", "/api/apuestas/aficionado/{id}", "Apuesta"),
         new PermissionSeed("GET", "/api/apuestas/{id}", "Apuesta"),
         new PermissionSeed("PATCH", "/api/apuestas/{id}", "Apuesta"),
         new PermissionSeed("DELETE", "/api/apuestas/{id}", "Apuesta"),
