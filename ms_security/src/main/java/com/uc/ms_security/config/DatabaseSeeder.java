@@ -97,6 +97,7 @@ public class DatabaseSeeder {
         new PermissionSeed("DELETE", "/api/equipos/{id}", "Equipo"),
         new PermissionSeed("GET", "/api/equipos/{id}/deportes", "Equipo"),
         new PermissionSeed("GET", "/api/equipos/{id}/jugadores", "Equipo"),
+        new PermissionSeed("GET", "/api/equipos/{id}/aficionados", "Equipo"),
 
         // ==================== EQUIPOS - DEPORTES ====================
         new PermissionSeed("GET", "/api/equipos-deportes", "EquipoDeporte"),
@@ -252,6 +253,8 @@ public class DatabaseSeeder {
         new PermissionSeed("GET", "/api/boletos/{id}", "Boleto"),
         new PermissionSeed("PATCH", "/api/boletos/{id}", "Boleto"),
         new PermissionSeed("DELETE", "/api/boletos/{id}", "Boleto"),
+        new PermissionSeed("GET", "/api/boletos/partidos-disponibles", "Boleto"),
+        new PermissionSeed("GET", "/api/boletos/partidos/{partidoId}/localidades-disponibles", "Boleto"),
 
         // ==================== APUESTAS ====================
         new PermissionSeed("POST", "/api/apuestas", "Apuesta"),
