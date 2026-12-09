@@ -2,7 +2,4 @@
 build
 bin
 .idea
-.vscode
 .git
-postman
-*.log
